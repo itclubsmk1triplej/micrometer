@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#071426">
+  <meta name="description" content="Dashboard IoT pengukur tinggi badan otomatis berbasis ESP8266 dan sensor ultrasonik HC-SR04.">
+  <title>SMART HEIGHT — Sistem Pengukur Tinggi Badan Otomatis</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- ============ ICON SPRITE (offline, tanpa CDN) ============ -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 8c3-3 6-3 9 0s6 3 9 0M3 13c3-3 6-3 9 0s6 3 9 0M3 18c3-3 6-3 9 0s6 3 9 0"/></symbol>
+    <symbol id="i-screen" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
+    <symbol id="i-calib" viewBox="0 0 24 24"><path d="M4 20V9m8 11V4m8 16v-7"/><path d="M2 20h20"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h12l4 4v14H3V3z"/><path d="M7 3v6h10M7 21v-7h10v7"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2 2-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21h-3v-.1A1.7 1.7 0 0 0 11 19.4a1.7 1.7 0 0 0-1.9.3l-.1.1-2-2 .1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H5v-3h.1A1.7 1.7 0 0 0 6.6 11a1.7 1.7 0 0 0-.3-1.9l-.1-.1 2-2 .1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 11 5.9V6h3v-.1a1.7 1.7 0 0 0 1-1.5 1.7 1.7 0 0 0 1.9.3l.1-.1 2 2-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1H21v3h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v4h16v-4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3z"/><path d="M12 9v5M12 17h.01"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24"><path d="m3 17 14-14 4 4L7 21z"/><path d="m10 10 2 2m2-6 2 2M6 14l2 2"/></symbol>
+  </svg>
+
+  <div class="ambient" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <div class="brand-mark"><svg><use href="#i-ruler"/></svg></div>
+        <div class="brand-text">
+          <h1>SISTEM PENGUKUR TINGGI BADAN OTOMATIS</h1>
+          <p>SMART HEIGHT MEASUREMENT SYSTEM — IoT ESP8266</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="clock"><svg><use href="#i-clock"/></svg><span id="clock">--:--:--</span></div>
+        <span class="conn-badge" id="connBadge"><i></i><span>Menghubungkan…</span></span>
+        <span class="chip chip-gold top-version">ADVANCED v2.0</span>
+        <button class="icon-btn" id="btnSettings" type="button" title="Pengaturan standar & Wi-Fi" aria-label="Pengaturan"><svg><use href="#i-gear"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap main">
+    <!-- ============ STATUS PERANGKAT ============ -->
+    <section class="section" aria-labelledby="statusTitle">
+      <div class="section-head">
+        <div><span class="eyebrow">MONITORING</span><h2 id="statusTitle">Status Perangkat</h2></div>
+        <span class="section-meta"><svg><use href="#i-chip"/></svg> ESP8266 · <span id="uptime">00:00:00</span></span>
+      </div>
+      <div class="status-grid">
+        <article class="status-card"><div class="status-icon"><svg><use href="#i-chip"/></svg></div><div class="status-copy"><span>ESP8266</span><strong id="stEsp">Menunggu</strong></div><i class="dot dot-wait" id="dotEsp"></i></article>
+        <article class="status-card"><div class="status-icon"><svg><use href="#i-wave"/></svg></div><div class="status-copy"><span>Sensor Ultrasonik</span><strong id="stSensor">Menunggu</strong></div><i class="dot dot-wait" id="dotSensor"></i></article>
+        <article class="status-card"><div class="status-icon"><svg><use href="#i-screen"/></svg></div><div class="status-copy"><span>LCD I2C 16x2</span><strong id="stLcd">Menunggu</strong></div><i class="dot dot-wait" id="dotLcd"></i></article>
+        <article class="status-card"><div class="status-icon"><svg><use href="#i-bell"/></svg></div><div class="status-copy"><span>Buzzer</span><strong id="stBuzzer">Menunggu</strong></div><i class="dot dot-wait" id="dotBuzzer"></i></article>
+        <article class="status-card"><div class="status-icon"><svg><use href="#i-wifi"/></svg></div><div class="status-copy"><span>Wi-Fi</span><strong id="stWifi">Menunggu</strong></div><i class="dot dot-wait" id="dotWifi"></i></article>
+        <article class="status-card"><div class="status-icon"><svg><use href="#i-globe"/></svg></div><div class="status-copy"><span>Alamat IP Perangkat</span><strong id="stIp">—</strong></div><i class="dot dot-wait" id="dotIp"></i></article>
+      </div>
+    </section>
+
+    <!-- ============ FORM + PENGUKURAN ============ -->
+    <section class="section two-col">
+      <!-- Form -->
+      <article class="panel">
+        <div class="panel-head">
+          <div><span class="eyebrow">DATA PESERTA</span><h2>Form Pemeriksaan</h2></div>
+          <span class="chip chip-gold"><svg><use href="#i-user"/></svg> Calon Anggota</span>
+        </div>
+        <div class="panel-body form-grid">
+          <label class="field field-full">
+            <span>Nama Peserta</span>
+            <input id="nama" type="text" maxlength="40" placeholder="Contoh: ANDI PRASETYO" autocomplete="off">
+          </label>
+
+          <div class="field field-full">
+            <span>Jenis Kelamin</span>
+            <div class="segmented" id="genderGroup">
+              <button type="button" class="seg active" data-value="pria"><svg><use href="#i-user"/></svg> Laki-laki</button>
+              <button type="button" class="seg" data-value="wanita"><svg><use href="#i-user"/></svg> Perempuan</button>
+            </div>
+          </div>
+
+          <label class="field">
+            <span>Instansi</span>
+            <select id="instansi">
+              <option value="TNI">TNI</option>
+              <option value="Polri">Polri</option>
+              <option value="Manual">Lainnya / Manual</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Jalur Seleksi</span>
+            <select id="jalur"></select>
+          </label>
+
+          <label class="field">
+            <span>Kategori Wilayah / Penerimaan</span>
+            <select id="kategori">
+              <option value="umum">Umum (sesuai pengumuman)</option>
+              <option value="wilayah">Kategori wilayah tertentu</option>
+              <option value="lainnya">Jalur khusus lainnya</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Tinggi Minimum (cm) <em id="minMode" class="mode-badge">OTOMATIS</em></span>
+            <div class="input-wrap">
+              <input id="minimum" type="number" min="50" max="250" step="0.1" value="163" readonly>
+              <span class="unit">CM</span>
+            </div>
+          </label>
+
+          <div class="field field-full notice" id="standarNote">
+            <svg><use href="#i-alert"/></svg>
+            <p><strong>Standar awal TA 2026.</strong> Nilai untuk jalur/wilayah yang belum tersedia harus diisi manual dan diverifikasi dari pengumuman resmi. Gunakan menu <b>Pengaturan</b> untuk memperbarui semua nilai.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Measurement -->
+      <article class="panel panel-measure">
+        <div class="panel-head">
+          <div><span class="eyebrow">PEMBACAAN LANGSUNG</span><h2>Panel Pengukuran</h2></div>
+          <span class="chip" id="measureState"><i></i> Siap</span>
+        </div>
+        <div class="panel-body">
+          <div class="reading">
+            <span class="reading-label">TINGGI BADAN</span>
+            <div class="reading-value"><span id="tinggiAngka">0.00</span><small>CM</small></div>
+            <div class="reading-rule"><i></i><span id="readingHint">Menunggu pengukuran pertama</span><i></i></div>
+            <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+            <canvas id="liveChart" class="live-chart" height="46" aria-label="Grafik jarak sensor langsung"></canvas>
+          </div>
+
+          <div class="metrics">
+            <div class="metric"><span>Jarak ke Kepala</span><strong><span id="jarakKepala">—</span> <small>cm</small></strong></div>
+            <div class="metric"><span>Tinggi Referensi</span><strong><span id="refTinggi">—</span> <small>cm</small></strong></div>
+            <div class="metric"><span>Batas Minimum</span><strong><span id="minTinggi">—</span> <small>cm</small></strong></div>
+            <div class="metric"><span>Selisih</span><strong><span id="selisih">—</span> <small>cm</small></strong></div>
+          </div>
+
+          <div class="result-panel" id="resultPanel" data-state="idle">
+            <div class="result-icon"><svg><use href="#i-check" id="resultIconUse"/></svg></div>
+            <div class="result-copy">
+              <strong id="resultTitle">BELUM ADA HASIL</strong>
+              <p id="resultDesc">Isi data peserta lalu tekan <b>MULAI PENGUKURAN</b>.</p>
+            </div>
+            <span class="result-badge" id="resultBadge">SIAP</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ KONTROL ============ -->
+    <section class="section" aria-labelledby="controlTitle">
+      <div class="section-head">
+        <div><span class="eyebrow">EKSEKUSI</span><h2 id="controlTitle">Tombol Kontrol</h2></div>
+        <span class="section-meta">Data terkirim langsung ke ESP8266</span>
+      </div>
+      <div class="controls">
+        <button class="btn btn-primary" id="btnStart" type="button"><svg><use href="#i-play"/></svg><span>MULAI PENGUKURAN</span></button>
+        <button class="btn btn-danger" id="btnStop" type="button" disabled><svg><use href="#i-stop"/></svg><span>BERHENTI</span></button>
+        <button class="btn btn-gold" id="btnCalibrate" type="button"><svg><use href="#i-calib"/></svg><span>KALIBRASI SENSOR</span></button>
+        <button class="btn" id="btnReset" type="button"><svg><use href="#i-reset"/></svg><span>RESET</span></button>
+        <button class="btn" id="btnPrint" type="button"><svg><use href="#i-print"/></svg><span>CETAK HASIL</span></button>
+        <button class="btn" id="btnSave" type="button"><svg><use href="#i-save"/></svg><span>SIMPAN RIWAYAT</span></button>
+      </div>
+      <p class="control-note"><svg><use href="#i-alert"/></svg> Kalibrasi wajib dilakukan sekali sebelum pemakaian pertama (jarak sensor ke lantai). Tombol fisik D3 = kalibrasi, D4 = mulai pengukuran.</p>
+    </section>
+
+    <!-- ============ MODE OTOMATIS & ANTREAN ============ -->
+    <section class="section" aria-labelledby="autoTitle">
+      <div class="section-head">
+        <div><span class="eyebrow">HANDS-FREE MODE</span><h2 id="autoTitle">Mode Otomatis &amp; Antrean</h2></div>
+        <label class="switch-wrap">
+          <span id="autoLabel">Mode manual</span>
+          <button class="switch" id="btnAutoToggle" type="button" role="switch" aria-checked="false"><i></i></button>
+        </label>
+      </div>
+      <div class="two-col auto-grid">
+        <article class="panel">
+          <div class="panel-head">
+            <div><span class="eyebrow">ANTRIAN PESERTA</span><h2>Daftar Peserta</h2></div>
+            <span class="chip" id="queueCount"><i></i> 0 dalam antrean</span>
+          </div>
+          <div class="panel-body">
+            <p class="hint">Tambahkan peserta dari form di atas. Saat mode otomatis aktif, sistem mendeteksi kehadiran, mengambil peserta pertama, mengukur, lalu menunggu peserta berikutnya.</p>
+            <div class="queue-actions">
+              <button class="btn btn-primary btn-sm" id="btnQueueAdd" type="button"><svg><use href="#i-user"/></svg><span>TAMBAHKAN FORM KE ANTREAN</span></button>
+              <button class="btn btn-sm btn-danger-ghost" id="btnQueueClear" type="button"><svg><use href="#i-trash"/></svg><span>KOSONGKAN</span></button>
+            </div>
+            <div class="queue-list" id="queueList"><div class="empty-inline">Belum ada peserta dalam antrean.</div></div>
+          </div>
+        </article>
+        <article class="panel">
+          <div class="panel-head">
+            <div><span class="eyebrow">SENSOR PRESENCE</span><h2>Status Deteksi Otomatis</h2></div>
+            <span class="chip chip-gold" id="autoBadge"><svg><use href="#i-wave"/></svg> NON-AKTIF</span>
+          </div>
+          <div class="panel-body">
+            <div class="presence-card" id="presenceCard" data-state="idle">
+              <div class="radar"><i></i><svg><use href="#i-wave"/></svg></div>
+              <div class="presence-copy"><strong id="presenceTitle">MENUNGGU PESERTA</strong><p id="presenceDesc">Aktifkan mode otomatis untuk deteksi kehadiran tanpa tombol.</p></div>
+            </div>
+            <div class="auto-steps">
+              <div class="auto-step" data-step="0"><b>1</b><span>Deteksi kehadiran</span></div>
+              <div class="auto-step" data-step="1"><b>2</b><span>Konfirmasi stabil</span></div>
+              <div class="auto-step" data-step="2"><b>3</b><span>Jeda &amp; peserta berikutnya</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ ANALITIK ============ -->
+    <section class="section" aria-labelledby="analyticsTitle">
+      <div class="section-head">
+        <div><span class="eyebrow">DATA INSIGHT</span><h2 id="analyticsTitle">Analitik &amp; Matriks Kelulusan</h2></div>
+        <button class="btn btn-sm" id="btnBackup" type="button"><svg><use href="#i-download"/></svg><span>Backup JSON</span></button>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><span>Total Pengukuran</span><strong id="statTotal">0</strong><i class="stat-line gold"></i></article>
+        <article class="stat-card"><span>Lulus</span><strong id="statPass" class="green">0</strong><i class="stat-line green"></i></article>
+        <article class="stat-card"><span>Tidak Lulus</span><strong id="statFail" class="red">0</strong><i class="stat-line red"></i></article>
+        <article class="stat-card"><span>Tingkat Lulus</span><strong id="statRate">0%</strong><i class="stat-line gold"></i></article>
+        <article class="stat-card"><span>Rata-rata</span><strong id="statAvg">0.00</strong><i class="stat-line blue"></i></article>
+        <article class="stat-card"><span>Tertinggi</span><strong id="statMax">0.00</strong><i class="stat-line blue"></i></article>
+        <article class="stat-card"><span>Terendah</span><strong id="statMin">0.00</strong><i class="stat-line blue"></i></article>
+      </div>
+      <div class="two-col">
+        <article class="panel">
+          <div class="panel-head"><div><span class="eyebrow">TREN</span><h2>10 Pengukuran Terakhir</h2></div><span class="chip"><svg><use href="#i-calib"/></svg> cm</span></div>
+          <div class="panel-body"><canvas id="historyChart" height="190" aria-label="Grafik 10 pengukuran terakhir"></canvas></div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><div><span class="eyebrow">CROSS-CHECK</span><h2>Matriks Kelulusan Jalur</h2></div><span class="chip chip-gold" id="matrixGender">—</span></div>
+          <div class="panel-body">
+            <p class="hint">Dihitung dari <b>hasil terakhir</b> dibandingkan seluruh standar untuk jenis kelamin terpilih. Nilai kosong = standar belum tersedia.</p>
+            <div class="matrix-list" id="trackMatrix"><div class="empty-inline">Belum ada hasil pengukuran.</div></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ RIWAYAT ============ -->
+    <section class="section" aria-labelledby="historyTitle">
+      <div class="section-head">
+        <div><span class="eyebrow">LOG PEMERIKSAAN</span><h2 id="historyTitle">Riwayat Pengukuran</h2></div>
+        <div class="history-tools">
+          <label class="search"><svg><use href="#i-search"/></svg><input id="historySearch" type="search" placeholder="Cari nama / jalur…" autocomplete="off"></label>
+          <select class="filter-select" id="historyFilter"><option value="">Semua status</option><option value="pass">Lulus</option><option value="fail">Tidak lulus</option></select>
+          <button class="btn btn-sm" id="btnExport" type="button"><svg><use href="#i-download"/></svg><span>Export CSV</span></button>
+          <button class="btn btn-sm btn-danger-ghost" id="btnClearHistory" type="button"><svg><use href="#i-trash"/></svg><span>Hapus Semua</span></button>
+        </div>
+      </div>
+      <div class="panel table-panel">
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>No</th><th>Nama Peserta</th><th>JK</th><th>Instansi</th><th>Jalur Seleksi</th><th>Tinggi</th><th>Min.</th><th>Status</th><th>Waktu</th><th></th></tr></thead>
+            <tbody id="historyBody"><tr><td colspan="10" class="empty">Belum ada riwayat pengukuran.</td></tr></tbody>
+          </table>
+        </div>
+        <div class="table-foot"><span id="historyCount">0 data tersimpan</span><span>Berikutnya: <b id="nextNo">1</b></span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div><strong>SMART HEIGHT SYSTEM v1.0</strong><span>ESP8266 · HC-SR04 · LCD I2C 16x2 · Buzzer</span></div>
+      <p><svg><use href="#i-alert"/></svg> Hasil merupakan <b>simulasi pemeriksaan awal</b>, bukan keputusan kelulusan resmi TNI/Polri. Ketentuan tinggi badan mengikuti pengumuman penerimaan resmi pada tahun dan jalur seleksi yang dipilih.</p>
+    </div>
+  </footer>
+
+  <!-- ============ MODAL PENGATURAN ============ -->
+  <div class="modal" id="settingsModal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-head">
+        <div><span class="eyebrow">KONFIGURASI PERANGKAT</span><h2 id="settingsTitle">Pengaturan Standar & Wi-Fi</h2></div>
+        <button class="icon-btn" id="btnCloseSettings" type="button" aria-label="Tutup"><svg><use href="#i-x"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <div class="settings-tabs">
+          <button type="button" class="tab active" data-tab="standards">Standar Tinggi</button>
+          <button type="button" class="tab" data-tab="system">Sistem &amp; Sensor</button>
+          <button type="button" class="tab" data-tab="network">Wi-Fi</button>
+          <button type="button" class="tab" data-tab="diagnostics">Diagnostik</button>
+        </div>
+
+        <div class="tab-pane active" id="tab-standards">
+          <p class="hint">Ubah nilai minimum sesuai pengumuman resmi. Kolom kosong / <b>0</b> berarti <b>belum tersedia → input manual</b> pada form. Baris kosong dapat dipakai untuk menambah jalur baru (maks. 12).</p>
+          <div class="standard-table-wrap">
+            <table class="standard-table">
+              <thead><tr><th>ID Jalur</th><th>Nama Tampilan</th><th>Instansi</th><th>Pria</th><th>Wanita</th></tr></thead>
+              <tbody id="settingsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-pane" id="tab-system">
+          <div class="form-grid">
+            <label class="field"><span>Mode Pengukuran</span><select id="autoMode"><option value="0">Manual (tombol)</option><option value="1">Otomatis (deteksi kehadiran)</option></select></label>
+            <label class="field"><span>Algoritma Filter</span><select id="filterMode"><option value="0">Median (disarankan)</option><option value="1">Rata-rata 3 nilai tengah</option></select></label>
+            <label class="field"><span>Suhu Ruangan (°C)</span><input id="ambientTemp" type="number" step="0.5" min="-20" max="80" value="25"></label>
+            <label class="field"><span>Kecepatan Suara (dihitung)</span><input id="soundSpeed" type="text" readonly value="0.03465"></label>
+            <label class="field"><span>mDNS <code>smart-height.local</code></span><select id="mdnsEnabled"><option value="1">Aktif (saat mode STA)</option><option value="0">Nonaktif</option></select></label>
+          </div>
+          <p class="hint">Kecepatan suara dihitung otomatis dari suhu: <b>c = 331,3 + 0,606·T</b> m/s. Suhu memengaruhi akurasi jarak ultrasonik. Mode otomatis memakai antrean peserta dan jeda 2,5 detik antar pengukuran.</p>
+          <button class="btn btn-sm btn-gold" id="btnBuzzerTest2" type="button"><svg><use href="#i-bell"/></svg><span>Uji Pola Buzzer</span></button>
+        </div>
+
+        <div class="tab-pane" id="tab-network">
+          <div class="form-grid">
+            <label class="field"><span>Mode Wi-Fi</span><select id="wifiMode"><option value="0">Access Point (langsung)</option><option value="1">Terhubung ke Router (STA)</option></select></label>
+            <label class="field"><span>SSID Router (STA)</span><input id="wifiSsid" type="text" maxlength="31" placeholder="Nama Wi-Fi router"></label>
+            <label class="field"><span>Password Router</span><input id="wifiPass" type="password" maxlength="63" placeholder="Kosong = tidak diubah"></label>
+            <label class="field"><span>Nama Wi-Fi AP</span><input id="apSsid" type="text" maxlength="31" value="SMART-HEIGHT-ESP8266"></label>
+            <label class="field"><span>Password AP</span><input id="apPass" type="password" maxlength="63" placeholder="Kosong = tidak diubah"></label>
+          </div>
+          <p class="hint">Kolom password dikosongkan untuk menjaga nilai lama. Ketik <b>-</b> untuk menghapus password (AP terbuka). Perubahan Wi-Fi berlaku setelah perangkat di-restart. Jika STA gagal terhubung, perangkat otomatis kembali ke mode Access Point.</p>
+          <button class="btn btn-sm btn-gold" id="btnBuzzerTest" type="button"><svg><use href="#i-bell"/></svg><span>Uji Buzzer</span></button>
+        </div>
+
+        <div class="tab-pane" id="tab-diagnostics">
+          <div class="diag-head">
+            <p class="hint">Data langsung dari perangkat: memori, flash, Wi-Fi, sampel sensor mentah, dan log sistem 24 kejadian terakhir.</p>
+            <button class="btn btn-sm" id="btnRefreshDiag" type="button"><svg><use href="#i-reset"/></svg><span>Muat Ulang</span></button>
+          </div>
+          <div class="diag-grid" id="diagGrid"><div class="empty-inline">Memuat diagnostik…</div></div>
+          <h3 class="diag-sub">Sampel Sensor Terakhir</h3>
+          <div class="sample-strip" id="diagSamples">—</div>
+          <h3 class="diag-sub">Event Log</h3>
+          <div class="log-list" id="diagLog"></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <span class="save-hint">Perubahan standar langsung tersimpan di EEPROM ESP8266.</span>
+        <button class="btn btn-primary" id="btnSaveSettings" type="button"><svg><use href="#i-save"/></svg><span>SIMPAN PENGATURAN</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden><svg><use href="#i-check"/></svg><span id="toastText"></span></div>
+
+  <script src="/script.js"></script>
+</body>
+</html>
